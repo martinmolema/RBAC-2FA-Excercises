@@ -5,7 +5,7 @@ export VOLUMES_BASE_DIR=/home/docent/repo/volumes
 
 
 sudo apt update
-sudo apt-get install libldap2-dev
+sudo apt-get install libldap2-dev apache2
 sudo apt install -y  php libapache2-mod-php php-cli php-common php-ldap php-mysql php-xdebug
 sudo apt-get install libldap2-dev
 sudo a2enmod rewrite headers
@@ -22,5 +22,5 @@ sudo a2enmod ldap authnz_ldap
 
 sudo service apache2 restart
 
-sudo cp -r $VOLUMES_BASE_DIR/src/websites /var/www/
+sudo cp -r $VOLUMES_BASE_DIR/src/websites/* /var/www/
 sudo chown -R www-data:users /var/www/

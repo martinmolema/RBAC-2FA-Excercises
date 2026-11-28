@@ -66,6 +66,9 @@ echo "Configure the LDAP daemon"
 echo "-------------------------------------------------------------------------------------------------"
 
 # first set options. then install ldap and restart
+cp $IDENTITY_SERVER_ROOT/*.sh /app
+cp $IDENTITY_SERVER_ROOT/*.py /app
+
 sudo /app/configure_ldap.sh
 sudo mkdir -p /var/run/slapd/
 #slapd -h "ldap://0.0.0.0:389" -d 512
@@ -86,6 +89,7 @@ python3 -m venv /app/venv
 
 cp $IDENTITY_SERVER_ROOT/ldif/Ldap-data-*.ldif /app
 cp $IDENTITY_SERVER_ROOT/ldif-base/*.base /app
+chmod a+x /app/*.sh /app/*.py
 
 echo "-------------------------------------------------------------------------------------------------"
 echo "Copy avatars and upload to the LDAP-entries"
@@ -95,14 +99,6 @@ mkdir /app/avatars
 
 # Create avatar files to container
 cp $IDENTITY_SERVER_ROOT/avatars/*.jpeg /app/avatars
-
-# Copy all python scripts to container
-cp $IDENTITY_SERVER_ROOT/*.py /app
-cp $IDENTITY_SERVER_ROOT/*.sh /app
-
-cd /app
-chmod a+x /app/*.sh /app/*.py
-
 
 # Now load all the entries into the LDAP-identity server
 echo "-------------------------------------------------------------------------------------------------"

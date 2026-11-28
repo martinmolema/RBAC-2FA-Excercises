@@ -170,8 +170,16 @@ sudo chmod u+rwX /app
 
 ```
 
+Nu moet je 3 installatie scripts draaien:
+
+* basis installatie
+* installatie webserver en websites
+* installatie achtergrond proces (user provisioning)
+
 ```bash
-/home/docent/repo/vm/scripts/install-identity-server.sh
+/home/docent/repo/vm/scripts/install.sh
+/home/docent/repo/vm/scripts/install2.sh
+/home/docent/repo/vm/scripts/install3.sh
 ```
 
 # Configureer LDAP 
