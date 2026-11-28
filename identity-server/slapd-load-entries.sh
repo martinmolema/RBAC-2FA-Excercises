@@ -105,6 +105,8 @@ cd /app
 python3 /app/upload_avatars.py
 python3 /app/add-more-info.py
 
+
+# Upload information to the HRM database.
 cd /app
 source venv/bin/activate
 python3 /app/import_once_from_ldap_to_db.py
@@ -117,9 +119,7 @@ deactivate
 ########################################################################################
 
 # when all went well....
-rm avatars/*.jpeg
-rmdir avatars
-rm -rf /app/ldap-updates-venv
-rm /app/*.py
-
-apt purge -y python3 python3-pip && apt -y autoremove
+# rm avatars/*.jpeg
+# rmdir avatars
+# rm -rf /app/ldap-updates-venv
+# rm /app/*.py
