@@ -70,7 +70,7 @@ cp $IDENTITY_SERVER_ROOT/*.sh /app
 cp $IDENTITY_SERVER_ROOT/*.py /app
 
 sudo /app/configure_ldap.sh
-sudo mkdir -p /var/run/slapd/
+sudo mkdir -p /var/run/slapd/ && sudo chown openldap:openldap /var/run/slapd && sudo chmod 755 /run/slapd
 #slapd -h "ldap://0.0.0.0:389" -d 512
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y slapd ldap-utils
 sudo service slapd restart

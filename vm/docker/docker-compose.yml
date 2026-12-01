@@ -1,0 +1,22 @@
+name: docker-debian-bare-rbac
+services:
+  debian-bare:
+    build: ./docker
+    tty: true
+    ports:
+      - "22:22"
+      - "80:80"
+      - "389:389"
+      - "3306:3306"
+    environment:
+      MARIADB_DATABASE: shop
+      MARIADB_USER: shop
+      MARIADB_PASSWORD: shop
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ../..:/home/docent/repo
+    restart: unless-stopped
+
+volumes:
+  mariadb_data:
