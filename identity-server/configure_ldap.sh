@@ -2,15 +2,17 @@
 # Run from Docker build
 
 # Stel de domeinnaam in
-echo "slapd slapd/domain string NHLStenden.com" | sudo debconf-set-selections
-echo "slapd shared/organization string NHL Stenden University of Applied Sciences" | sudo debconf-set-selections
+# Debconf-instellingen voor OpenLDAP
+cat <<EOF | debconf-set-selections
+slapd slapd/domain string NHLStenden.com
+slapd shared/organization string NHL Stenden University of Applied Sciences
+slapd slapd/backend select MDB
+slapd slapd/password1 password test12345!
+slapd slapd/password2 password test12345!
+slapd slapd/no_configuration boolean false
+slapd slapd/move_old_database boolean true
+slapd slapd/purge_database boolean false
+slapd slapd/allow_ldap_v2 boolean false
+slapd slapd/dump_database select when needed
+EOF
 
-# Stel de backend in (MDB is aanbevolen)
-echo "slapd slapd/backend select MDB" | sudo debconf-set-selections
-
-# Wachtwoord voor de admin-gebruiker
-echo "slapd slapd/password1 password test12345!" | sudo debconf-set-selections
-echo "slapd slapd/password2 password test12345!" | sudo debconf-set-selections
-
-# Geen automatische databaseconfiguratie
-echo "slapd slapd/no_configuration boolean false" | sudo debconf-set-selections

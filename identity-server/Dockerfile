@@ -18,6 +18,7 @@ WORKDIR /app
 # Copy all shell scripts
 COPY *.sh /app
 RUN chmod a+x /app/*.sh
+RUN ls -la /app
 
 # Update repositories and install dependencies:
 # - Locales
@@ -28,9 +29,13 @@ RUN apt update && apt install -y debconf-utils python3 python3-venv python3-pip 
     && dpkg-reconfigure -f noninteractive tzdata \
     && echo "nl_NL.UTF-8 UTF-8" >> /etc/locale.gen \
     && locale-gen \
-    && update-locale LANG=nl_NL.UTF-8 LC_ALL=nl_NL.UTF-8 \
-    && /app/configure_ldap.sh \
-    && DEBIAN_FRONTEND=noninteractive apt-get install -y slapd ldap-utils
+    && update-locale LANG=nl_NL.UTF-8 LC_ALL=nl_NL.UTF-8
+
+
+RUN /app/configure_ldap.sh
+
+RUN export DEBIAN_FRONTEND=noninteractive \
+    && apt-get install -y slapd ldap-utils
 
 # Setup Python Virtual Environment
 RUN python3 -m venv /app/venv \

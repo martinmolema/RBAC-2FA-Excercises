@@ -133,7 +133,7 @@ Herstart de samba service en voeg een wachtwoord toe voor de docent. Het is hand
 
 ```bash
 sudo service smbd restart
-docent@rbac:~$ sudo smbpasswd -a docent
+sudo smbpasswd -a docent
 New SMB password:
 Retype new SMB password:
 Added user docent.
@@ -160,19 +160,15 @@ mkdir /home/docent/repo
 
 Ga naar jouw werkstation en kopieer de bestanden via de netwerk share naar deze repo. Zorg dat de bestanden en mappen in de root van deze repo in de map `/home/docent/repo` staan (dus niet nog een map lager).
 
-Veel scripts leunen op een `/app` folder. Daarom maken we een symbolische link naar `/app` . Login via SSH
-op de VM 
-
-```bash
-sudo mkdir /app
-sudo chown docent:docent /app
-sudo chmod u+rwX /app
-
-```
+Veel scripts leunen op een `/app` folder. Het installatiescript (deel 1) maakt deze map aan en zet de juiste
+rechten. 
 
 Nu moet je 3 installatie scripts draaien:
 
 * basis installatie
+  * software voor LDAP
+  * configuratie LDAP
+  * identiteiten maken in LDAP (accounts, fake informatie, avatars)
 * installatie webserver en websites
 * installatie achtergrond proces (user provisioning)
 

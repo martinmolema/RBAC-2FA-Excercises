@@ -1,1 +1,1 @@
-*/3 * * * * /bin/bash -c /app/provisioning/run-sync.sh
+*/3 * * * *  /bin/bash -c /app/provisioning/run-sync.sh >> /app/logs/crontab-provisioning.log 2>&1

@@ -1,4 +1,10 @@
-sudo mkdir /app
+#!/bin/bash
+set -e
+
+if [  ! -d /app ]; then
+  sudo mkdir /app
+fi
+
 sudo chown docent:docent /app
 sudo chmod u+rwX /app
 
@@ -68,11 +74,17 @@ echo "--------------------------------------------------------------------------
 # first set options. then install ldap and restart
 cp $IDENTITY_SERVER_ROOT/*.sh /app
 cp $IDENTITY_SERVER_ROOT/*.py /app
+chmod a+x /app/*.sh /app/*.py
 
 sudo /app/configure_ldap.sh
-sudo mkdir -p /var/run/slapd/ && sudo chown openldap:openldap /var/run/slapd && sudo chmod 755 /run/slapd
-#slapd -h "ldap://0.0.0.0:389" -d 512
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y slapd ldap-utils
+
+# set rights
+
+export DEBIAN_FRONTEND=noninteractive
+sudo apt-get install -y slapd ldap-utils
+sudo mkdir -p /run/slapd
+sudo chown openldap:openldap /run/slapd
+sudo chmod 755 /run/slapd
 sudo service slapd restart
 
 # -----------------------------------------------------------
@@ -89,7 +101,6 @@ python3 -m venv /app/venv
 
 cp $IDENTITY_SERVER_ROOT/ldif/Ldap-data-*.ldif /app
 cp $IDENTITY_SERVER_ROOT/ldif-base/*.base /app
-chmod a+x /app/*.sh /app/*.py
 
 echo "-------------------------------------------------------------------------------------------------"
 echo "Copy avatars and upload to the LDAP-entries"
